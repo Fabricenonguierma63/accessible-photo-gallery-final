@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Interactive Photo Gallery - Final Project</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      font-size: 2.5em;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+      text-align: center;
+      color: white;
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      font-weight: normal;
+    }
+
+    #image {
+      width: 85%;
+      max-width: 900px;
+      height: 450px;
+      margin: 0 auto 40px auto;
+      border: 5px solid white;
+      border-radius: 15px;
+      background-color: #f5f5f5;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6em;
+      color: #555;
+      text-align: center;
+      padding: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      transition: all 0.3s ease;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .gallery img {
+      width: 280px;
+      height: 200px;
+      object-fit: cover;
+      border: 5px solid white;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .gallery img:hover,
+    .gallery img:focus {
+      transform: scale(1.1);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.6);
+      border-color: #ffd700;
+      outline: 3px solid #ffd700;
+      outline-offset: 3px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      color: white;
+      font-size: 1em;
+      padding: 20px;
+    }
+
+    .footer p {
+      margin: 5px 0;
+    }
+
+    /* Accessibility: Focus visible for keyboard navigation */
+    *:focus {
+      outline: 3px solid #ffd700;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body onload="addTabFocus()">
+  <h1>Burkina Faso - Cultural Photo Gallery</h1>
+  <h2>Use mouse or keyboard (Tab + Enter) to explore the images</h2>
+  
+  <div id="image">
+    Hover over an image below to display here
+  </div>
+
+  <div class="gallery">
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1489392191049-fc10c97e64b6?w=400&h=300&fit=crop" 
+      alt="Traditional African masks with colorful patterns and cultural significance"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+      onfocus="upDate(this)"
+      onblur="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=400&h=300&fit=crop" 
+      alt="Vibrant African textile with traditional geometric patterns and bright colors"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+      onfocus="upDate(this)"
+      onblur="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400&h=300&fit=crop" 
+      alt="Traditional African pottery with intricate designs and earth tones"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+      onfocus="upDate(this)"
+      onblur="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=400&h=300&fit=crop" 
+      alt="African sunset over savanna with acacia trees silhouette"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+      onfocus="upDate(this)"
+      onblur="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=400&h=300&fit=crop" 
+      alt="Traditional African musical instruments including drums and string instruments"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+      onfocus="upDate(this)"
+      onblur="undo()">
+    
+    <img 
+      class="preview" 
+      src="https://images.unsplash.com/photo-1534224039826-c7a0eda0e6b3?w=400&h=300&fit=crop" 
+      alt="African village architecture with traditional round huts and thatched roofs"
+      onmouseover="upDate(this)"
+      onmouseout="undo()"
+      onfocus="upDate(this)"
+      onblur="undo()">
+  </div>
+
+  <div class="footer">
+    <p><strong>Accessible Interactive Photo Gallery - Final Project</strong></p>
+    <p>Keyboard Navigation: Press Tab to move between images, Enter to select</p>
+    <p>&copy; 2024 Burkina Faso Cultural Heritage</p>
+  </div>
+
+  <script>
+    /* 
+     * Function to update the main display when hovering/focusing on an image
+     * Called by: onmouseover and onfocus events
+     */
+    function upDate(previewPic) {
+      // Log to console for debugging
+      console.log("upDate function triggered");
+      console.log("Image alt text:", previewPic.alt);
+      console.log("Image source:", previewPic.src);
+      
+      // Get the element with id="image"
+      const imageDiv = document.getElementById('image');
+      
+      // Update the text with the alt text of the image
+      imageDiv.innerHTML = previewPic.alt;
+      
+      // Update the background image with the source of the preview image
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      
+      // Enhance text visibility over image
+      imageDiv.style.color = "white";
+      imageDiv.style.textShadow = "3px 3px 10px rgba(0,0,0,0.9)";
+      imageDiv.style.fontWeight = "bold";
+      imageDiv.style.fontSize = "1.4em";
+    }
+
+    /* 
+     * Function to restore original state when mouse leaves/blur on image
+     * Called by: onmouseout and onblur events
+     */
+    function undo() {
+      // Log to console for debugging
+      console.log("undo function triggered");
+      
+      // Get the element with id="image"
+      const imageDiv = document.getElementById('image');
+      
+      // Restore original background image (empty)
+      imageDiv.style.backgroundImage = "url('')";
+      
+      // Restore original text
+      imageDiv.innerHTML = "Hover over an image below to display here";
+      
+      // Restore original text styling
+      imageDiv.style.color = "#555";
+      imageDiv.style.textShadow = "none";
+      imageDiv.style.fontWeight = "normal";
+      imageDiv.style.fontSize = "1.6em";
+    }
+
+    /*
+     * Function to add tabindex attribute to all images for keyboard accessibility
+     * Called by: onload event when page loads
+     */
+    function addTabFocus() {
+      // Log to console to verify function is triggered
+      console.log("addTabFocus function triggered on page load");
+      
+      // Get all elements with class="preview"
+      const images = document.getElementsByClassName('preview');
+      
+      // Log the number of images found
+      console.log("Number of images found:", images.length);
+      
+      // Loop through each image and add tabindex attribute
+      for (let i = 0; i < images.length; i++) {
+        // Add tabindex="0" to make images focusable with keyboard
+        images[i].setAttribute('tabindex', '0');
+        
+        // Log each image that received tabindex
+        console.log("Added tabindex to image", (i + 1), "- Alt:", images[i].alt);
+      }
+      
+      console.log("All images now have tabindex attribute for keyboard navigation");
+    }
+  </script>
+</body>
+</html>
